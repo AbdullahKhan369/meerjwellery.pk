@@ -47,10 +47,18 @@
     grid-template-columns: repeat(4,1fr); background: #fffdf8;
     border-top: 1px solid var(--line); box-shadow: 0 -6px 25px #0b231c09;
     padding-bottom: env(safe-area-inset-bottom);
+    transition: transform .22s var(--ease), visibility .22s;
+  }
+  /* Keep the first screen clear while the mobile browser controls are expanded. */
+  .sh-header[data-home="true"][data-scrolled="false"] + .sh-dock {
+    transform: translateY(100%);
+    visibility: hidden;
+    pointer-events: none;
+    box-shadow: none;
   }
   .sh-dock a {
     display: grid; justify-items: center; align-content: center; gap: .18rem;
-    height: 3.85rem; position: relative; color: #53645e; font-size: .7rem;
+    height: 3.25rem; position: relative; color: #53645e; font-size: .7rem;
   }
   .sh-dock svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
   .sh-dock [aria-current] { color: var(--emerald); font-weight: 700; }
