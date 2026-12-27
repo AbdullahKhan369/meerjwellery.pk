@@ -1,0 +1,10 @@
+export type Category = { id: string; parent_id: string | null; name: string; slug: string; image_url: string | null; sort_order: number; is_active: boolean; show_on_home?: boolean };
+export type Variant = { id: string; product_id: string; name: string; sku: string | null; stock: number; is_active: boolean; sort_order: number };
+export type ProductImage = { id: string; product_id: string; variant_id: string | null; url: string; alt: string; sort_order: number };
+export type Product = { id: string; category_id: string | null; name: string; slug: string; description: string; price: number; sale_price: number | null;
+  status: "draft" | "active" | "archived"; is_featured: boolean; created_at: string; variants?: Variant[]; product_images?: ProductImage[] };
+export type OrderStatus = "new" | "confirmed" | "packed" | "shipped" | "delivered" | "cancelled" | "returned";
+export type Order = { id: string; order_no: number; token: string; customer_name: string; phone: string; city: string; address: string; notes: string | null;
+  subtotal: number; discount: number; delivery_fee: number; total: number; coupon_code: string | null; status: OrderStatus; admin_note: string | null; created_at: string };
+export type Settings = { store_name: string; whatsapp: string; delivery_fee: number; free_delivery_over: number | null; announcement: string | null; instagram: string | null; facebook: string | null };
+export const PRODUCT_SELECT = "*, variants(*), product_images(*)";

@@ -1,0 +1,42 @@
+@media screen {
+  .admin-ui {
+    --font-display:"DM Sans Variable",Arial,sans-serif;
+    --font-body:var(--font-display);
+    font-family:var(--font-body); background:#f4f6f3; min-height:100svh;
+  }
+  .admin-ui h1 { font-weight:650; letter-spacing:-.04em; line-height:1.16; overflow-wrap:anywhere; }
+  .admin-ui h2 { font-weight:600; letter-spacing:-.02em; }
+  .admin-ui .card { min-width:0; border-radius:.85rem; box-shadow:0 2px 6px #0b231c06; }
+  .admin-ui :is(.btn-dark,.btn-line,.btn-gold) { border-radius:.5rem; font-size:.9rem; padding-inline:1rem; }
+  .admin-ui :is(button:enabled,summary,select) { cursor:pointer; }
+  .admin-ui .input { min-width:0; max-width:100%; border-color:#c5d0ca; }
+  .admin-ui .input:focus { outline:2px solid var(--emerald); }
+  .admin-ui nav[aria-label="Admin"] a { gap:.75rem; min-height:46px; }
+  .admin-ui nav[aria-label="Admin"] a::before { content:""; width:.45rem; height:.45rem; border:1px solid currentColor; transform:rotate(45deg); }
+  .admin-ui nav[aria-label="Admin"] [aria-current]::before { background:var(--gold); }
+  .admin-ui header > button { border:1px solid #e9d8ae55; }
+  .admin-ui main.place-items-center { background:radial-gradient(ellipse at top,#185445,#081e18); }
+  .admin-ui main.place-items-center .card { border-top:3px solid var(--gold,#c6a15b); box-shadow:0 20px 55px #0003; }
+  .admin-ui .table th { background:#edf2ef; font-size:.78rem; color:#39564e; }
+  .admin-ui .table tbody tr:hover { background:#f7faf8; }
+  .admin-ui main :is(.grid,.flex) > :not(.shrink-0) { min-width:0; }
+  .admin-ui .card:has(> table) { overflow-x:auto; }
+  .admin-ui main :is(button,input,textarea,select) { scroll-margin-top:5rem; }
+  @media(max-width:639px) {
+    .admin-ui main:not(.place-items-center) { padding:1.25rem .85rem 3rem; }
+    .admin-ui .card { padding:.9rem; overflow-wrap:anywhere; }
+    .admin-ui h1 { font-size:1.65rem; }
+    .admin-ui .tabular-nums.text-3xl { font-size:1.6rem; }
+    .admin-ui .card.grid.sm\:grid-cols-2 > section + section { border-top:1px solid #dce3df; padding-top:.85rem; }
+    .admin-ui .admin-product { display:grid; grid-template-columns:auto 3rem minmax(0,1fr); gap:.65rem; }
+    .admin-ui .admin-product > div:first-of-type { width:3rem; height:3rem; }
+    .admin-ui .admin-product > div:last-child { grid-column:2/-1; display:flex; justify-content:space-between; border-top:1px solid #dce3df; padding-top:.5rem; }
+    .admin-ui .admin-bulk { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .admin-ui .admin-bulk label { grid-column:1/-1; }
+    .admin-ui .admin-bulk button { padding-inline:.5rem; }
+    .admin-ui ul.sm\:grid-cols-3 { gap:.5rem; }
+    .admin-ui ul.sm\:grid-cols-3 a.card { display:flex; align-items:center; gap:1rem; }
+    .admin-ui .input { font-size:1rem; }
+    .admin-ui dialog nav { min-height:0; }
+  }
+}
